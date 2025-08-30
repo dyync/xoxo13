@@ -1019,13 +1019,13 @@ def image_generate(image_model,image_prompt,image_device,image_compute_type):
                 logging.info(f'[image_generate] >> #22222 got res_json["result_data"]["output_path"] ... {res_json["result_data"]["output_path"]}')
                 
                 if res_json["result_status"] == 200:
-                    return f'{res_json["result_data"]["output_path"]}',f'{res_json["result_data"]["result_data"]["processing_time"]}'
+                    return f'{res_json["result_data"]["output_path"]}'
                 else: 
-                    return 'Error :/','Error :/'
+                    return './images/two_dragons_fighting_in_space.png'
             else:
                 print('[image_generate] ERROR IMAGE SERVER DOWN!?')
                 logging.info('[image_generate] ERROR IMAGE SERVER DOWN!?')
-                return 'Error :/','Error :/'
+                return './images/two_dragons_fighting_in_space.png'
 
     except Exception as e:
         return f'Error: {e}'
@@ -2104,6 +2104,7 @@ def create_app():
                 with gr.Row(visible=True) as row_image:
                     with gr.Column(scale=2):
                         with gr.Accordion(("Image"), open=True, visible=True) as acc_image:
+                            image_output = gr.Image(value="./image/sp5rk.png", label="Displayed Image")
                             image_prompt = gr.Textbox(placeholder=f'Two dragons fighting in space', value=f'Two dragons fighting in space', label="Image prompt", show_label=True, visible=True, lines=3)
                             image_model=gr.Dropdown(defaults_frontend['image_models'], label="Model ID", info="Select a Image model")
                             
@@ -2113,7 +2114,6 @@ def create_app():
                     with gr.Column(scale=1):
                         with gr.Row() as vllm_prompt_output:
                             image_path = gr.Textbox(visible=True)
-                            image_output = gr.Image(value="sp5rk.png", label="Displayed Image")
                         with gr.Row() as vllm_prompt:
                             image_generate_btn = gr.Button("Image generate")
                                     
@@ -2164,7 +2164,7 @@ def create_app():
         image_generate_btn.click(
             image_generate,
             [image_model,image_prompt,image_device,image_compute_type],
-            [image_output,image_path]
+            image_output
         )
 
         # aaaa
